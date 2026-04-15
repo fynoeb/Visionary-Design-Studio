@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SIGIZI BALITA"
+version = "1.0.0"
+id = "artifacts/sigizi-balita"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20814
+
+[services.development]
+run = "pnpm --filter @workspace/sigizi-balita run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sigizi-balita", "run", "build" ]
+publicDir = "artifacts/sigizi-balita/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20814"
+BASE_PATH = "/"
