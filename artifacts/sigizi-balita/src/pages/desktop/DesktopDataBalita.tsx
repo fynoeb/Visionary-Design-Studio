@@ -98,7 +98,7 @@ export default function DesktopDataBalita() {
                   </div>
                 </div>
                 <div style={{ padding: "13px 8px", display: "flex", alignItems: "center", gap: 4 }}>
-                  <Link href={`/desktop/detail-balita`}>
+                  <Link href={`/desktop/detail-balita/${row.id}`}>
                     <div style={{ width: 28, height: 28, borderRadius: 8, background: "#e3f2fd", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#1565c0" }}>
                       <Eye size={14} />
                     </div>

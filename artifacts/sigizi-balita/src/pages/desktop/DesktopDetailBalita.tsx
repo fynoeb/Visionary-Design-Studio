@@ -1,10 +1,13 @@
 import { DesktopLayout } from "@/components/DesktopLayout";
-import { statusColor } from "@/data/mockData";
+import { mockBalita, statusColor } from "@/data/mockData";
 import { ChevronRight, ChevronLeft, Edit2, Download, Scale, Ruler, Brain, Dumbbell } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useParams } from "wouter";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 export default function DesktopDetailBalita() {
+  const params = useParams<{ id: string }>();
+  const id = parseInt(params.id || "1");
+  const balita = mockBalita.find(b => b.id === id) || mockBalita[0];
   const riwayat = [
     { tgl: "14 Apr 2026", bb: 11.5, tb: 88.2, lk: 48.1, lila: 14.5, status: "Gizi Baik", tag: "good" },
     { tgl: "14 Mar 2026", bb: 11.2, tb: 87.5, lk: 47.8, lila: 14.2, status: "Gizi Baik", tag: "good" },
@@ -33,7 +36,7 @@ export default function DesktopDetailBalita() {
             </div>
           </Link>
           <ChevronRight size={16} color="#d0d0d0" />
-          <h2 style={{ fontSize: 16, fontWeight: 800, color: "#1a2a3a" }}>Detail: Aisyah Putri</h2>
+          <h2 style={{ fontSize: 16, fontWeight: 800, color: "#1a2a3a" }}>Detail: {balita.nama}</h2>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <button style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 16px", borderRadius: 10, background: "white", border: "1.5px solid #e0e8ef", color: "#607d8b", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
@@ -52,22 +55,22 @@ export default function DesktopDetailBalita() {
           {/* Identity */}
           <div style={{ background: "white", borderRadius: 18, padding: "22px", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.04)" }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 20 }}>
-              <div style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg, #e3f2fd, #bbdefb)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, marginBottom: 12, border: "3px solid white", boxShadow: "0 4px 16px rgba(21,101,192,0.15)" }}>👧</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, color: "#1a2a3a", marginBottom: 4 }}>Aisyah Putri</h3>
-              <div style={{ background: "#e8f5e9", borderRadius: 10, padding: "4px 12px", display: "flex", alignItems: "center", gap: 5 }}>
-                <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#43a047" }} />
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#2e7d32" }}>Gizi Baik</span>
+              <div style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg, #e3f2fd, #bbdefb)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, marginBottom: 12, border: "3px solid white", boxShadow: "0 4px 16px rgba(21,101,192,0.15)" }}>{balita.jenisKelamin === "P" ? "👧" : "👦"}</div>
+              <h3 style={{ fontSize: 18, fontWeight: 800, color: "#1a2a3a", marginBottom: 4 }}>{balita.nama}</h3>
+              <div style={{ background: statusColor[balita.tag]?.bg || "#e8f5e9", borderRadius: 10, padding: "4px 12px", display: "flex", alignItems: "center", gap: 5 }}>
+                <div style={{ width: 6, height: 6, borderRadius: "50%", background: statusColor[balita.tag]?.dot || "#43a047" }} />
+                <span style={{ fontSize: 12, fontWeight: 700, color: statusColor[balita.tag]?.text || "#2e7d32" }}>{balita.status}</span>
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 0, borderTop: "1px solid #f0f4f8", paddingTop: 14 }}>
               {[
-                { label: "NIK Balita", val: "1371024502840001" },
-                { label: "Jenis Kelamin", val: "Perempuan (♀)" },
-                { label: "Tanggal Lahir", val: "10 Februari 2024" },
-                { label: "Usia Saat Ini", val: "26 Bulan 4 Hari" },
-                { label: "Nama Ibu", val: "Dewi Rahayu" },
-                { label: "Posyandu", val: "Posyandu Mawar" },
-                { label: "Kelurahan", val: "Limau Manis" },
+                { label: "NIK Balita", val: balita.nik },
+                { label: "Jenis Kelamin", val: balita.jenisKelamin === "P" ? "Perempuan (♀)" : "Laki-laki (♂)" },
+                { label: "Tanggal Lahir", val: new Date(balita.tglLahir).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) },
+                { label: "Usia Saat Ini", val: (() => { const d = new Date(balita.tglLahir); const n = new Date("2026-04-14"); return `${(n.getFullYear()-d.getFullYear())*12+(n.getMonth()-d.getMonth())} Bulan`; })() },
+                { label: "Nama Ibu", val: balita.namaIbu },
+                { label: "Posyandu", val: balita.posyandu },
+                { label: "Kelurahan", val: balita.kelurahan },
               ].map((item, i) => (
                 <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "9px 0", borderBottom: i < 6 ? "1px solid #f5f5f5" : "none" }}>
                   <span style={{ fontSize: 12.5, color: "#90a4ae" }}>{item.label}</span>

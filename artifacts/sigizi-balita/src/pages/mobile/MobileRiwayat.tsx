@@ -1,6 +1,7 @@
 import { MobileLayout } from "@/components/MobileLayout";
 import { Filter, Search, ChevronRight } from "lucide-react";
 import { mockBalita, statusColor } from "@/data/mockData";
+import { Link } from "wouter";
 
 export default function MobileRiwayat() {
   const riwayat = [
@@ -81,7 +82,7 @@ export default function MobileRiwayat() {
               {items.map((r, i) => {
                 const c = statusColor[r.tag];
                 return (
-                  <div key={i} style={{
+                  <Link key={i} href={`/mobile/detail-balita/${r.id}`} style={{
                     background: "white", borderRadius: 16, padding: "12px 14px",
                     display: "flex", alignItems: "center", gap: 12,
                     boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
@@ -101,7 +102,7 @@ export default function MobileRiwayat() {
                         <ChevronRight size={16} color="#b0bec5" />
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 );
               })}
             </div>

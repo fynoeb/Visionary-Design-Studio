@@ -81,7 +81,7 @@ export default function MobileBeranda() {
             <span style={{ fontSize: 13, fontWeight: 600, color: "#1a2a3a", lineHeight: 1.3 }}>Riwayat Pengukuran</span>
           </Link>
 
-          <div style={{
+          <Link href="/mobile/notifikasi" style={{
             background: "white", borderRadius: 16, padding: "14px",
             display: "flex", alignItems: "center", gap: 12,
             boxShadow: "0 2px 8px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)",
@@ -90,9 +90,9 @@ export default function MobileBeranda() {
               <Bell size={20} />
             </div>
             <span style={{ fontSize: 13, fontWeight: 600, color: "#1a2a3a", lineHeight: 1.3 }}>Notifikasi</span>
-          </div>
+          </Link>
 
-          <div style={{
+          <Link href="/mobile/laporan-harian" style={{
             background: "white", borderRadius: 16, padding: "14px",
             display: "flex", alignItems: "center", gap: 12,
             boxShadow: "0 2px 8px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)",
@@ -101,7 +101,7 @@ export default function MobileBeranda() {
               <FileText size={20} />
             </div>
             <span style={{ fontSize: 13, fontWeight: 600, color: "#1a2a3a", lineHeight: 1.3 }}>Laporan Harian</span>
-          </div>
+          </Link>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ export default function MobileBeranda() {
           {recentBalita.map((b, i) => {
             const c = statusColor[b.tag];
             return (
-              <div key={i} style={{
+              <Link key={i} href={`/mobile/detail-balita/${b.id}`} style={{
                 background: "white", borderRadius: 16, padding: "12px 14px",
                 display: "flex", alignItems: "center", gap: 12,
                 boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
@@ -139,7 +139,7 @@ export default function MobileBeranda() {
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: c.dot }} />
                   <span style={{ fontSize: 11, fontWeight: 600, color: c.text }}>{b.status}</span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

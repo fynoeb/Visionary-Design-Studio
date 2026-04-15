@@ -8,7 +8,7 @@ export function MobileLayout({ children }: { children: React.ReactNode }) {
     { icon: Home, label: "Beranda", href: "/mobile/beranda" },
     { icon: ClipboardList, label: "Riwayat", href: "/mobile/riwayat" },
     { icon: PlusSquare, label: "Input", href: "/mobile/input-data", main: true },
-    { icon: Bell, label: "Notifikasi", href: "#" },
+    { icon: Bell, label: "Notifikasi", href: "/mobile/notifikasi" },
     { icon: User, label: "Profil", href: "/mobile/profil" },
   ];
 
