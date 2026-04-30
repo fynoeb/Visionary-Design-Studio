@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ey55lVsXqmcQqrpo8j170"
+uri = "file://exports/sigizi-balita-source.zip"
+type = "unspecified"
+title = "SIGIZI BALITA - Source Code Lengkap"
